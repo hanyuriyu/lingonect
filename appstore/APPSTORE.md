@@ -110,7 +110,7 @@ Our biggest update yet.
 • Read text from photos with the new camera and image buttons, plus one-tap copy and clear
 • Translate + Triangulate: one recommended translation built from every engine, with the differences explained and the closest engines highlighted
 • Contextualize now handles fixed expressions of up to five words and shows a literal breakdown
-• Better Kimi, Fanar, Falcon-H1 and Jais results, and Meta Muse Glimmer replaces Llama 3.3
+• New engines: Kimi, Fanar, Falcon-H1, Jais and Meta Muse Glimmer
 • Arabic dialects are now translated properly, and Dari and Pashto have been added
 • Transliteration in Analyze for non-Latin source text
 • Faster, more reliable Mistral, Alibaba and Tencent results
