@@ -32,5 +32,5 @@
     <path d="M169.5 135.3 A74 74 0 0 1 112.8 182.9" fill="none" stroke="#9DB8FF" stroke-width="3" opacity=".7" filter="url(#c-thinking-b1)"/>
   </g>
   <g class="face"><ellipse cx="80" cy="119" rx="7" ry="9" fill="url(#c-thinking-eye)"/><circle cx="84" cy="114" r="2.6" fill="#FFFFFF"/><circle cx="78" cy="123" r="1.1" fill="#FFFFFF" opacity=".7"/><ellipse cx="122" cy="111" rx="7" ry="9" fill="url(#c-thinking-eye)"/><circle cx="126" cy="106" r="2.6" fill="#FFFFFF"/><circle cx="120" cy="115" r="1.1" fill="#FFFFFF" opacity=".7"/><path d="M95 128 H107" stroke="#1F1F1F" stroke-width="3.5" stroke-linecap="round"/></g>
-  <path class="" d="M-1.5 95.7 Q-12.3 109.4 -18.8 93.3 Q-9.6 90.8 -1.5 95.7 Z" fill="url(#c-thinking-tuft)"/><path class="" d="M186.9 164.3 Q202.3 156.2 201.8 173.6 Q192.4 172.1 186.9 164.3 Z" fill="url(#c-thinking-tuft)"/><ellipse cx="100" cy="110" rx="100" ry="30" fill="none" stroke="#0047FF" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" transform="rotate(-18 100 110)" opacity=".7"/><circle class="moon" cx="192" cy="85" r="6" fill="#0047FF"/>
+  <path class="" d="M-1.5 95.7 Q-12.3 109.4 -18.8 93.3 Q-9.6 90.8 -1.5 95.7 Z" fill="url(#c-thinking-tuft)"/><path class="" d="M186.9 164.3 Q202.3 156.2 201.8 173.6 Q192.4 172.1 186.9 164.3 Z" fill="url(#c-thinking-tuft)"/><circle class="moon" cx="192" cy="85" r="6" fill="#0047FF"/>
 </svg>
