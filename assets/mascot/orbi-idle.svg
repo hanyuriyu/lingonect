@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -8 248 230" role="img" aria-label="Orbi, the Lingonect mascot (idle)">
+  <defs>
+    <clipPath id="c-idle"><circle cx="100" cy="110" r="76"/></clipPath>
+    <radialGradient id="c-idle-shade" gradientUnits="userSpaceOnUse" cx="72" cy="76" r="118">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#000014" stop-opacity=".16"/><stop offset="1" stop-color="#000014" stop-opacity=".55"/>
+    </radialGradient>
+    <linearGradient id="c-idle-tuft" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0036C4"/><stop offset="1" stop-color="#3D78FF"/></linearGradient>
+    <linearGradient id="c-idle-limb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3D48"/><stop offset="1" stop-color="#121318"/></linearGradient>
+    <mask id="c-idle-gap" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><circle cx="100" cy="110" r="79.5" fill="#000"/></mask>
+    <radialGradient id="c-idle-mitt" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4C82FF"/><stop offset="1" stop-color="#0030B0"/></radialGradient>
+    <radialGradient id="c-idle-eye" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3A3D48"/><stop offset="1" stop-color="#0B0C10"/></radialGradient>
+    <filter id="c-idle-b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="c-idle-b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <ellipse cx="100" cy="215" rx="56" ry="5" fill="#0A1A4A" opacity=".28" filter="url(#c-idle-b3)"/>
+  <g mask="url(#c-idle-gap)"><path d="M82.5 175.5 Q80.5 188.9 83.5 202.7 A3.5 3.5 0 0 1 90.5 203.3 Q90.2 189.7 95.5 176.5 Z" fill="url(#c-idle-limb)"/><path d="M117.5 175.5 Q119.5 188.9 116.5 202.7 A3.5 3.5 0 0 1 109.5 203.3 Q109.8 189.7 104.5 176.5 Z" fill="url(#c-idle-limb)"/><path class="" d="M44 133.1 Q23.2 137 11.9 157.4 A3 3 0 0 1 14.9 162.6 Q29.2 147.4 52 146.9 Z" fill="url(#c-idle-limb)"/><path class="wave" d="M160 102.2 Q181.2 103.8 197.4 87 A3 3 0 0 1 195.8 81.2 Q178.1 92.2 155.9 86.7 Z" fill="url(#c-idle-limb)"/></g><path d="M93 205.5 C84 204 73 206 69 213 C79 214.5 90 214 96 210.5 C96 208 95 206.5 93 205.5 Z" fill="url(#c-idle-tuft)"/><path d="M107 205.5 C116 204 127 206 131 213 C121 214.5 110 214 104 210.5 C104 208 105 206.5 107 205.5 Z" fill="url(#c-idle-tuft)"/>
+  <path d="M150 52 C165 38 182 30 196 30 C186 44 172 56 160 62 Z" fill="url(#c-idle-tuft)"/>
+  <g clip-path="url(#c-idle)"><g class="bands">
+    <rect x="0" y="0" width="200" height="200" fill="#1F1F1F"/>
+    <path d="M0 0 H200 V60 C150 88 80 106 0 104 Z" fill="#0047FF"/>
+    <path d="M118 66 C138 64 158 68 170 76 C162 80 154 84 148 88 C140 78 130 70 118 66 Z" fill="#FFFFFF"/>
+    <path d="M0 104 C80 106 150 88 200 60 V96 C150 132 80 150 0 146 Z" fill="#FFFFFF"/>
+    <path d="M0 150 C40 150 70 154 96 160 C70 166 45 170 0 174 Z" fill="#CFCFCF"/>
+    <path d="M0 190 C70 194 140 180 200 144 V149 C140 186 70 199 0 196 Z" fill="#FFFFFF"/>
+    <path d="M0 104 C80 106 150 88 200 60" transform="translate(0 5)" fill="none" stroke="#000014" stroke-width="9" opacity=".22" filter="url(#c-idle-b3)"/>
+    <path d="M0 102.5 C80 104.5 150 86.5 200 58.5" fill="none" stroke="#0030B0" stroke-width="3"/>
+    <path d="M0 146 C80 150 150 132 200 96" transform="translate(0 4)" fill="none" stroke="#000014" stroke-width="7" opacity=".35" filter="url(#c-idle-b3)"/>
+  </g>
+    <rect x="0" y="0" width="200" height="200" fill="url(#c-idle-shade)"/>
+    <ellipse cx="66" cy="62" rx="20" ry="9" transform="rotate(-32 66 62)" fill="#FFFFFF" opacity=".6" filter="url(#c-idle-b3)"/>
+    <path d="M169.5 135.3 A74 74 0 0 1 112.8 182.9" fill="none" stroke="#9DB8FF" stroke-width="3" opacity=".7" filter="url(#c-idle-b1)"/>
+  </g>
+  <g class="face"><ellipse cx="80" cy="119" rx="7" ry="9" fill="url(#c-idle-eye)"/><circle cx="82" cy="116" r="2.6" fill="#FFFFFF"/><circle cx="78" cy="123" r="1.1" fill="#FFFFFF" opacity=".7"/><ellipse cx="122" cy="111" rx="7" ry="9" fill="url(#c-idle-eye)"/><circle cx="124" cy="108" r="2.6" fill="#FFFFFF"/><circle cx="120" cy="115" r="1.1" fill="#FFFFFF" opacity=".7"/><path d="M93 127 Q101 134 110 125" fill="none" stroke="#1F1F1F" stroke-width="4" stroke-linecap="round"/></g>
+  <path class="" d="M11.2 161.3 Q-3.8 152.6 -3.9 170 Q5.5 168.9 11.2 161.3 Z" fill="url(#c-idle-tuft)"/><path class="wave" d="M199 83.5 Q211.3 95.7 215.9 78.9 Q206.5 77.6 199 83.5 Z" fill="url(#c-idle-tuft)"/>
+</svg>

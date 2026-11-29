@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -8 248 230" role="img" aria-label="Orbi, the Lingonect mascot (wrong)">
+  <defs>
+    <clipPath id="c-wrong"><circle cx="100" cy="110" r="76"/></clipPath>
+    <radialGradient id="c-wrong-shade" gradientUnits="userSpaceOnUse" cx="72" cy="76" r="118">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#000014" stop-opacity=".16"/><stop offset="1" stop-color="#000014" stop-opacity=".55"/>
+    </radialGradient>
+    <linearGradient id="c-wrong-tuft" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0036C4"/><stop offset="1" stop-color="#3D78FF"/></linearGradient>
+    <linearGradient id="c-wrong-limb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3D48"/><stop offset="1" stop-color="#121318"/></linearGradient>
+    <mask id="c-wrong-gap" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><circle cx="100" cy="110" r="79.5" fill="#000"/></mask>
+    <radialGradient id="c-wrong-mitt" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4C82FF"/><stop offset="1" stop-color="#0030B0"/></radialGradient>
+    <radialGradient id="c-wrong-eye" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3A3D48"/><stop offset="1" stop-color="#0B0C10"/></radialGradient>
+    <filter id="c-wrong-b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="c-wrong-b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <ellipse cx="100" cy="215" rx="56" ry="5" fill="#0A1A4A" opacity=".28" filter="url(#c-wrong-b3)"/>
+  <g mask="url(#c-wrong-gap)"><path d="M82.5 175.5 Q80.5 188.9 83.5 202.7 A3.5 3.5 0 0 1 90.5 203.3 Q90.2 189.7 95.5 176.5 Z" fill="url(#c-wrong-limb)"/><path d="M117.5 175.5 Q119.5 188.9 116.5 202.7 A3.5 3.5 0 0 1 109.5 203.3 Q109.8 189.7 104.5 176.5 Z" fill="url(#c-wrong-limb)"/><path class="" d="M50.1 144.2 Q30.5 152.4 23.7 174.7 A3 3 0 0 1 27.7 179.1 Q38.5 161.3 60.8 156.1 Z" fill="url(#c-wrong-limb)"/><path class="" d="M149.9 144.2 Q169.5 152.4 176.3 174.7 A3 3 0 0 1 172.3 179.1 Q161.5 161.3 139.2 156.1 Z" fill="url(#c-wrong-limb)"/></g><path d="M93 205.5 C84 204 73 206 69 213 C79 214.5 90 214 96 210.5 C96 208 95 206.5 93 205.5 Z" fill="url(#c-wrong-tuft)"/><path d="M107 205.5 C116 204 127 206 131 213 C121 214.5 110 214 104 210.5 C104 208 105 206.5 107 205.5 Z" fill="url(#c-wrong-tuft)"/>
+  <path d="M150 52 C165 38 182 30 196 30 C186 44 172 56 160 62 Z" fill="url(#c-wrong-tuft)"/>
+  <g clip-path="url(#c-wrong)"><g class="bands">
+    <rect x="0" y="0" width="200" height="200" fill="#1F1F1F"/>
+    <path d="M0 0 H200 V60 C150 88 80 106 0 104 Z" fill="#0047FF"/>
+    <path d="M118 66 C138 64 158 68 170 76 C162 80 154 84 148 88 C140 78 130 70 118 66 Z" fill="#FFFFFF"/>
+    <path d="M0 104 C80 106 150 88 200 60 V96 C150 132 80 150 0 146 Z" fill="#FFFFFF"/>
+    <path d="M0 150 C40 150 70 154 96 160 C70 166 45 170 0 174 Z" fill="#E3120B"/>
+    <path d="M0 190 C70 194 140 180 200 144 V149 C140 186 70 199 0 196 Z" fill="#FFFFFF"/>
+    <path d="M0 104 C80 106 150 88 200 60" transform="translate(0 5)" fill="none" stroke="#000014" stroke-width="9" opacity=".22" filter="url(#c-wrong-b3)"/>
+    <path d="M0 102.5 C80 104.5 150 86.5 200 58.5" fill="none" stroke="#0030B0" stroke-width="3"/>
+    <path d="M0 146 C80 150 150 132 200 96" transform="translate(0 4)" fill="none" stroke="#000014" stroke-width="7" opacity=".35" filter="url(#c-wrong-b3)"/>
+  </g>
+    <rect x="0" y="0" width="200" height="200" fill="url(#c-wrong-shade)"/>
+    <ellipse cx="66" cy="62" rx="20" ry="9" transform="rotate(-32 66 62)" fill="#FFFFFF" opacity=".6" filter="url(#c-wrong-b3)"/>
+    <path d="M169.5 135.3 A74 74 0 0 1 112.8 182.9" fill="none" stroke="#9DB8FF" stroke-width="3" opacity=".7" filter="url(#c-wrong-b1)"/>
+  </g>
+  <g class="face"><ellipse cx="80" cy="120" rx="5" ry="6" fill="#1F1F1F"/><ellipse cx="122" cy="112" rx="5" ry="6" fill="#1F1F1F"/>
+    <path d="M71 109 L87 113" stroke="#1F1F1F" stroke-width="3.5" stroke-linecap="round"/><path d="M114 106 L128 100" stroke="#1F1F1F" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M93 127.5 q4 -4 8 0 t8 0 t6 -1" fill="none" stroke="#1F1F1F" stroke-width="3.5" stroke-linecap="round"/></g>
+  <path class="" d="M23.8 178.6 Q7.3 173.3 10.8 190.3 Q19.8 187.2 23.8 178.6 Z" fill="url(#c-wrong-tuft)"/><path class="" d="M176.2 178.6 Q192.7 173.3 189.2 190.3 Q180.2 187.2 176.2 178.6 Z" fill="url(#c-wrong-tuft)"/><path d="M188 72 C182 82 182 88 188 90 C194 88 194 82 188 72 Z" fill="#E3120B"/>
+</svg>
