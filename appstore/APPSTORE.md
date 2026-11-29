@@ -19,7 +19,8 @@ below.
 
 | Slot in App Store Connect | Files | Size |
 |---|---|---|
-| iPhone (largest slot, "Dynamic Island") | `screenshots/iphone-6.9/01…06.png` | 1320 × 2868 |
+| iPhone with Dynamic Island (medium display) | `screenshots/iphone-1206x2622/` (try first), else `iphone-1179x2556/` | 1206 × 2622 / 1179 × 2556 |
+| Other iPhone slots, if asked | `iphone-1290x2796/`, `iphone-1242x2688/`, `iphone-6.9/` (1320 × 2868) | as named |
 | iPad 13" display | `screenshots/ipad-13/01…06.png` | 2064 × 2752 |
 
 Upload them in filename order. The first three are what people see in search
