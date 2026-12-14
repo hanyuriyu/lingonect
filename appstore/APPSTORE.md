@@ -41,13 +41,13 @@ the tools with that viewport.
 ## 3. Promotional text (170 max). You can change it without a review.
 
 ```
-New: share text or a screenshot from any app into Lingonect, dictate with the mic, and let Triangulate turn every engine's answer into one best translation.
+Experience language and culture with like-minded multilinguals. Test how AI models handle your languages, dig into any word, and learn with flashcards.
 ```
 
 ## 4. Subtitle (30 max). Under App Information, needs a new version.
 
 ```
-Compare AI translation engines
+Compare AI. Love languages.
 ```
 
 ## 5. Keywords (100 max, no spaces)
@@ -63,7 +63,7 @@ subtitle are indexed anyway, so they are left out here.
 ## 6. Description
 
 ```
-Lingonect puts the world's leading AI models and machine translation engines side by side, so you can see how each one handles your text and pick the translation that actually fits.
+Lingonect is where like-minded multilinguals experience language and culture together, and enjoy testing and learning with many different AI models. It's free. See how different AI models and engines handle the same word, phrase or idiom, compare their answers, and talk about them with other multilinguals.
 
 ONE BEST TRANSLATION
 Turn on Triangulate and Lingonect compares every engine's translation and condenses them into one recommended version. It also explains where the engines differ, such as a literal calque versus a natural idiom or a formal versus a casual tone, and shows which engines came closest.
@@ -72,7 +72,7 @@ EVERY MAJOR ENGINE IN ONE PLACE
 Large language models such as Claude, OpenAI, Gemini, Mistral, DeepSeek, Qwen, Kimi, Grok and Perplexity sit next to dedicated translation engines like DeepL, Google Translate, Microsoft, Amazon, Baidu, Papago and Yandex. Regional specialists cover Arabic, Indian, Chinese, Korean and Russian. Rate each output and help everyone see which engine is best for each language pair.
 
 MORE THAN TRANSLATION
-• Translate, Transcreate, Localize to a character limit, or Culturalize for a new audience
+• Translate, Transcreate, Localize to a length, or Culturalize for another culture
 • Analyze: meaning, syntax, grammar and style, explained in your language
 • Correct: a corrected version of your writing, with every fix explained
 • Contextualize: a deep-dive entry for any word or fixed expression, with definitions, literal breakdown, collocations, example sentences, synonyms and inflection tables, merged from several AI models
@@ -93,13 +93,12 @@ Turn any word list into an AI-made flashcard stack. Every card has a translation
 NEARLY 70 LANGUAGES AND VARIETIES
 These include European and Brazilian Portuguese, Spain and Latin American Spanish, Canadian French, Traditional and Simplified Chinese, Hinglish, Dari and Pashto, and ten Arabic varieties from Morocco to the Gulf.
 
-A COMMUNITY OF LINGUISTS
-Chat with translators and linguists about language, nuance and AI translation quality.
-
 Google Translate, OpenAI and Mistral are free to use without an account. Sign in with Apple, Google or email to request access to every engine and to flashcards, ratings and chat.
+
+Whether you grew up with three languages or are just starting your second, come and compare, learn and talk. Lingonect is not a translation agency and is not meant for client or commercial work.
 ```
 
-(About 2,700 of the 4,000 characters.)
+(About 3,000 of the 4,000 characters.)
 
 ## 7. What's New in This Version
 
@@ -142,7 +141,7 @@ Share extension: highlight text in Safari → Share → Lingonect (tap "More" if
 
 Microphone and camera are used only when the user taps the mic/camera buttons on Engines, to turn speech or a photo into text for translation.
 
-The paid plan is sold only on our website; the app contains no purchase links or prices.
+Lingonect is free. There is currently nothing to buy in the app or on the website.
 ```
 
 ## 9. App Privacy: update before submitting
