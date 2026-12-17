@@ -1324,6 +1324,17 @@ a.tri-chip{ text-decoration:none; }
   color:#aaa;
   font-style:italic;
 }
+/* Orbi, the mascot, thinking while the engine works. Pure CSS: it vanishes
+   on its own when the result arrives and the .loading class is removed. */
+.translation-text.loading::before{
+  content:"";
+  display:inline-block;
+  width:28px;
+  height:26px;
+  margin-right:8px;
+  vertical-align:middle;
+  background:url("/mascot/orbi-loading.svg") center / contain no-repeat;
+}
 
 /* Reading aid (kanji list + transliteration) shown under the translation.
    Deliberately separate from .translation-text so the copy button, ratings,
