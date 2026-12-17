@@ -652,6 +652,13 @@ body{
 .fc-loading.show{
   display:block;
 }
+/* Orbi, the mascot, thinking above the loading message. */
+.fc-loading-mascot{
+  display:block;
+  width:96px;
+  height:auto;
+  margin:0 auto 10px;
+}
 
 /* ── SAVED STACKS ── */
 .fc-stacks-section{
@@ -905,7 +912,7 @@ body{
           <button class="card-nav-btn" id="nextBtn">Next &rarr;</button>
         </div>
 
-        <div class="fc-loading" id="fcLoading">Generating flashcards... This may take a moment.</div>
+        <div class="fc-loading" id="fcLoading"><img class="fc-loading-mascot" src="/mascot/orbi-loading.svg" alt="" aria-hidden="true" width="96" height="89">Generating flashcards... This may take a moment.</div>
       </div>
 
       <!-- RIGHT: Input area -->

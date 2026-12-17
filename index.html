@@ -181,6 +181,14 @@ html.native-app .auth-link.app-only{ display:inline; }
   text-align:center;
   letter-spacing:.3px;
 }
+/* === MASCOT (Orbi waving, under the menu) === */
+.brand-mascot{
+  display:block;
+  width:120px;
+  height:auto;
+  margin:18px auto 0;
+}
+
 /* Visually hidden, but still real text in the DOM: crawlers and screen
    readers get the tagline, sighted users don't see it cluttering the logo
    rail. Do NOT use display:none / visibility:hidden here — those remove it
@@ -306,6 +314,7 @@ html.native-app .auth-link.app-only{ display:inline; }
 
   .auth-nav{ margin-top:10px; }
   .auth-link{ font-size:14px; line-height:2; }
+  .brand-mascot{ width:84px; margin-top:8px; }
 
   .language-switcher{
     bottom:44px;
@@ -325,6 +334,7 @@ html.native-app .auth-link.app-only{ display:inline; }
   }
   #typed{ font-size:17px; }
   .logo{ width:140px; height:140px; }
+  .brand-mascot{ width:72px; }
   .language-switcher{ gap:14px; }
 }
 </style>
@@ -350,6 +360,10 @@ html.native-app .auth-link.app-only{ display:inline; }
       <a href="login.html" class="auth-link">Login</a>
       <a href="register.html" class="auth-link">Request access</a>
     </nav>
+    <!-- Orbi, the mascot, waving hello. Decorative, so hidden from screen
+         readers. Lives in the logo rail so layoutStage() measures it and the
+         typing stage never sits underneath it. -->
+    <img class="brand-mascot" src="/mascot/orbi-hello.svg" alt="" aria-hidden="true" width="120" height="111">
   </div>
 </div>
 
