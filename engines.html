@@ -902,6 +902,30 @@ a.tri-chip{ text-decoration:none; }
 }
 .ctx-status{ font-size:13px; color:var(--cobalt); margin:6px 0; }
 .ctx-status.error{ color:#e3120b; }
+
+/* Orbi, the mascot, in the long-running single-card methods (Analyze,
+   Correct, Triangulate and Contextualize). Pure CSS on the status line: the
+   status is hidden or removed when the result is ready, so Orbi goes with it.
+   Thinking while the LLMs work; confused next to an error message. */
+.summary-status:not(.error):not(:empty)::before,
+.ctx-status:not(.error):not(:empty)::before{
+  content:"";
+  display:block;
+  width:84px;
+  height:78px;
+  margin:4px 0 8px;
+  background:url("/mascot/orbi-loading.svg") left center / contain no-repeat;
+}
+.summary-status.error::before,
+.ctx-status.error::before{
+  content:"";
+  display:inline-block;
+  width:30px;
+  height:28px;
+  margin-right:8px;
+  vertical-align:middle;
+  background:url("/mascot/orbi-confused.svg") center / contain no-repeat;
+}
 /* Which LLMs the entry was merged from — quiet provenance under the entry. */
 .ctx-sources{
   margin:20px 0 4px;
