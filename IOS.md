@@ -125,6 +125,48 @@ The ones that merely embarrass you:
 
 ---
 
+## Building without a Mac (GitHub Actions)
+
+`.github/workflows/ios.yml` does Steps 1–3 on GitHub's Mac machines and uploads
+the build to TestFlight, so a release can be started from a phone or any
+browser. It has two jobs:
+
+- **Check build (unsigned)** runs on every push that touches the app. It needs
+  no secrets and only proves the app still compiles.
+- **Upload to TestFlight** runs only when you start it: GitHub → **Actions** →
+  **iOS** → **Run workflow** (on `main`). Leave *Version* empty to keep the one
+  in Xcode, or type a higher one (e.g. `1.4`) when the current version is
+  already live on the App Store.
+
+### One-time setup (works in Safari on an iPhone)
+
+1. In [App Store Connect](https://appstoreconnect.apple.com) → **Users and
+   Access** → **Integrations** → **App Store Connect API** → **Team Keys**,
+   create a key with the **Admin** role (needed so the build can manage the
+   distribution certificate and profiles). Note the **Key ID** and the
+   **Issuer ID** shown above the list, and download the `.p8` file. Apple
+   lets you download it only once.
+2. On GitHub → the repository → **Settings** → **Secrets and variables** →
+   **Actions** → **New repository secret**, add:
+   - `ASC_KEY_ID`: the Key ID
+   - `ASC_ISSUER_ID`: the Issuer ID
+   - `ASC_KEY_P8`: the whole text of the `.p8` file, including the
+     `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines
+
+### Build numbers
+
+The workflow sets the build number to **100 + the workflow's run number**
+(101, 102, …) on both the App and the ShareExtension targets, without
+committing a change to `ios/`. Every upload therefore gets a higher build
+number automatically. If you later upload from Xcode again, set a build number
+above the last one the workflow used (shown in the run's summary).
+
+After the upload, Apple processes the build for 10–30 minutes before it shows
+up in TestFlight. Then install it from the TestFlight app on the iPhone, run
+through Step 4, and submit it for review in App Store Connect as usual.
+
+---
+
 ## Share to Lingonect
 
 Highlight text in any app (Safari, Chrome, the Google app, Notes…), tap
