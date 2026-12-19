@@ -1,0 +1,179 @@
+# Builds the iPhone app in the cloud, so no Mac is needed.
+#
+# Two jobs:
+#   check      Unsigned build on every push / PR that touches the app. Proves the
+#              web copy, CocoaPods and Xcode compile all work. Needs no secrets.
+#   testflight Signed archive uploaded to App Store Connect / TestFlight. Runs
+#              only when started by hand (Actions → iOS → Run workflow), and
+#              needs three repository secrets — see "Building without a Mac"
+#              in IOS.md:
+#                ASC_KEY_ID      App Store Connect API key ID
+#                ASC_ISSUER_ID   App Store Connect issuer ID
+#                ASC_KEY_P8      full text of the downloaded AuthKey_XXXX.p8
+#
+# Signing is automatic and cloud-managed: xcodebuild uses the API key to fetch
+# or create the distribution certificate and profiles, so the key needs the
+# Admin role.
+
+name: iOS
+
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths:
+      - "**.html"
+      - "*.css"
+      - "app-native.js"
+      - "mascot/**"
+      - "ios/**"
+      - "scripts/copy-web.mjs"
+      - "capacitor.config.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (e.g. 1.4). Leave empty to keep the one in Xcode. Must be higher than the version live on the App Store."
+        required: false
+        default: ""
+
+concurrency:
+  group: ios-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WORKSPACE: ios/App/App.xcworkspace
+  SCHEME: App
+  TEAM_ID: 7UFGK2PBQ4
+  # CI build numbers are BUILD_OFFSET + run number, so they always increase
+  # and stay above the builds uploaded by hand from Xcode (5 at the time of
+  # writing). A later manual upload from Xcode must use a higher build number.
+  BUILD_OFFSET: "100"
+
+jobs:
+  check:
+    name: Check build (unsigned)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web bundle and sync Capacitor
+        run: |
+          npm run copy-web
+          npx cap sync ios
+      - name: Build (no signing)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" \
+            -configuration Release -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+
+  testflight:
+    name: Upload to TestFlight
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - name: Check the App Store Connect secrets
+        run: |
+          missing=""
+          [ -n "$ASC_KEY_ID" ]    || missing="$missing ASC_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_KEY_P8" ]    || missing="$missing ASC_KEY_P8"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing. Add them under Settings → Secrets and variables → Actions. See 'Building without a Mac' in IOS.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web bundle and sync Capacitor
+        run: |
+          npm run copy-web
+          npx cap sync ios
+
+      - name: Install the API key
+        run: |
+          KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
+          echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Work out version and build number
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          BUILD=$((BUILD_OFFSET + GITHUB_RUN_NUMBER))
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          if [ -n "$INPUT_VERSION" ]; then
+            echo "args=MARKETING_VERSION=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version $INPUT_VERSION, build $BUILD"
+          else
+            echo "args=" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version from Xcode project, build $BUILD"
+          fi
+
+      - name: Archive (signed)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" \
+            -configuration Release -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build }}" \
+            ${{ steps.ver.outputs.args }} \
+            archive | tail -60
+
+      - name: Upload to App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -60
+          echo "::notice::Uploaded build ${{ steps.ver.outputs.build }}. It appears in TestFlight once Apple has processed it (usually 10–30 minutes)."
+
+      - name: Remove the API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
